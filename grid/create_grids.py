@@ -325,6 +325,8 @@ def generate_geometry(max_candidates: int = 10, max_attempts: int = 10_000) -> l
         for combo in row_patterns:
             # Cada combinacio explora una branca amb copies del seu estat.
             new_grid = [row.copy() for row in grid]
+
+            # Assigna casella de definició
             for col in combo:
                 new_grid[row_idx][col] = True
 

@@ -4,6 +4,8 @@ Print utilities for the grid-based puzzle.
 Includes functions to print example solutions and a summary of the grid configuration.
 """
 
+from fill_grids import FilledGrid
+
 from grid_config import (
     COLS, 
     ROWS, 
@@ -37,3 +39,9 @@ def _print_summary():
         print('WARNING: requested minimum is impossible under the current geometry.')
     else:
         print('The requested range may require relaxing other rules.')
+
+
+def print_filled_grid(filled: FilledGrid) -> None:
+    """Mostra la graella per consola: '#' per a les definicions."""
+    for row in filled.letters:
+        print(" ".join("#" if letter is None else letter.upper() for letter in row))

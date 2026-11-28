@@ -1,1 +1,1 @@
-python grid/create_grids.py > outputs/log.txt
+python grid/main.py > outputs/log.txt
