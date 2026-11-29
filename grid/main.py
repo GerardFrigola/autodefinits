@@ -65,4 +65,5 @@ def main():
 
 
 if __name__ == "__main__":
+    print("Iniciant generació de graelles...")
     main()
