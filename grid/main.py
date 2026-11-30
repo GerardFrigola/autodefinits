@@ -16,7 +16,7 @@ from fill_grids import FilledGrid, fill_grids, read_data
 from grid_config import MIN_LETTERS_PER_WORD, OUTPUTS_DIR
 from print import _print_summary, print_filled_grid
 
-N_GEOMETRIES = 50
+N_GEOMETRIES = 500
 
 
 def definitions_for_pdf(filled: FilledGrid, definitions_by_word: dict[str, str]) -> dict[tuple[int, int, str], str]:
@@ -45,9 +45,9 @@ def main():
         print("Cap graella s'ha pogut omplir: no es genera el PDF.")
         return
 
-    for filled in filled_grids:
-        print()
-        print_filled_grid(filled)
+    # for filled in filled_grids:
+    #     print()
+    #     print_filled_grid(filled)
 
     # 3. Definició de cada paraula col·locada
     definicions = read_data()

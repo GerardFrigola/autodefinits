@@ -620,38 +620,3 @@ def generar_pdf_autodefinidos(
             c.showPage()
 
     c.save()
-
-
-# ----------------------------------------------------------------------------
-# Ejemplo de uso
-# ----------------------------------------------------------------------------
-
-if __name__ == "__main__":
-    import random
-
-    def generar_matriz_ejemplo(filas: int, columnas: int) -> List[List[bool]]:
-        """Genera una matriz aleatoria solo para poder ver el resultado visual.
-        Sustituye esto por tus matrices reales."""
-        random.seed(42)
-        return [[random.random() < 0.35 for _ in range(columnas)] for _ in range(filas)]
-
-    matriz_ejemplo_1 = generar_matriz_ejemplo(11, 17)
-
-    matriz_ejemplo_2 = [
-        [True, False, False, True, False, False, True, False],
-        [False, False, True, False, False, True, False, False],
-        [True, False, False, False, True, False, False, True],
-        [False, True, False, False, False, False, True, False],
-        [False, False, True, False, True, False, False, False],
-        [True, False, False, False, False, True, False, True],
-    ]
-
-    outputs_dir = os.path.join(
-        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outputs"
-    )
-    os.makedirs(outputs_dir, exist_ok=True)
-    generar_pdf_autodefinidos(
-        matrices=[matriz_ejemplo_1, matriz_ejemplo_2],
-        ruta_salida=os.path.join(outputs_dir, "autodefinidos_ejemplo.pdf"),
-    )
-    print("PDF generado correctamente.")

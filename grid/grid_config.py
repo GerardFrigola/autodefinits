@@ -5,6 +5,8 @@ Configuration for the grid-based puzzle, including dimensions, fixed cells, and 
 
 import os
 
+SEED = 42  # For reproducibility of the generated grids
+
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTPUTS_DIR = os.path.join(PROJECT_ROOT, "outputs")
 

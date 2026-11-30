@@ -8,21 +8,20 @@ from itertools import combinations
 import random
 import os
 from collections import deque
-from autodefinido_pdf import generar_pdf_autodefinidos
-from print import _print_summary
 from grid_config import (
+    SEED,
     COLS,
     COLS_DEFS_RANGE,
     FIXED_DEFS,
     FIXED_NOT_AVALABLE,
     MAX_TOTAL_DEFS,
     MIN_LETTERS_PER_WORD,
-    OUTPUTS_DIR,
     ROWS,
     ROWS_DEFS_RANGE,
     TOTAL_DEFS_RANGE,
 )
 
+random.seed(SEED)  # For reproducibility of the generated grids
 
 def _build_initial_grid() -> list[list[bool]]:
     """

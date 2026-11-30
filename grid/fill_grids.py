@@ -18,11 +18,11 @@ from typing import Literal
 
 import pandas as pd
 
-from grid_config import COLS, MIN_LETTERS_PER_WORD, PROJECT_ROOT, ROWS
+from grid_config import SEED, COLS, MIN_LETTERS_PER_WORD, PROJECT_ROOT, ROWS
 
 DATA_PATH = os.path.join(PROJECT_ROOT, "data", "definicions.csv")
 
-
+random.seed(SEED)  # For reproducibility of the generated grids
 # ---------------------------------------------------------------------------
 # Estructures de dades
 # ---------------------------------------------------------------------------
@@ -45,7 +45,7 @@ class State:
     Cada branca treballa amb la seva pròpia còpia, així en fer un pas enrere
     l'estat anterior continua intacte i no cal desfer res.
     """
-    letters: list[str | None]   # lletra de cada cel·la (None si encara és buida)
+    letters: list[str | None]   # llista plana de ROWS * COLS posicions. lletra de cada cel·la (None si encara és buida)
     domains: list[set[str]]     # paraules possibles per a cada slot (per slot.idx)
     assignment: dict[int, str]  # slot.idx -> paraula col·locada
     used: set[str]              # paraules ja col·locades (no es poden repetir)
@@ -232,9 +232,9 @@ def place_word(
         if other_idx in new_state.assignment:
             continue  # ja té paraula i és compatible (el seu domini ja s'havia filtrat)
 
-        other = slots[other_idx]
-        matching = index.get((other.length, other_pos, word[pos]), set())
-        new_domain = new_state.domains[other_idx] & matching  # crea un conjunt nou
+        other: Slot = slots[other_idx]
+        matching_words = index.get((other.length, other_pos, word[pos]), set())
+        new_domain = new_state.domains[other_idx] & matching_words  # crea un domini nou
         new_domain.discard(word)  # una paraula no es pot repetir
 
         if not new_domain:
@@ -348,8 +348,8 @@ def fill_grid(
 
 def fill_grids(
     grids: list[list[list[bool]]],
-    max_attempts: int = 30,
-    max_nodes: int = 2_000,
+    max_attempts: int = 50,
+    max_nodes: int = 3_500,
 ) -> list[FilledGrid]:
     """
     Omple les graelles donades. Retorna només les que s'han pogut omplir.
@@ -380,6 +380,6 @@ if __name__ == "__main__":
     geometries = generate_geometry(max_candidates=5)
     filled_grids = fill_grids(geometries)
 
-    for filled in filled_grids:
-        print()
-        print_filled_grid(filled)
+    # for filled in filled_grids:
+    #     print()
+    #     print_filled_grid(filled)
